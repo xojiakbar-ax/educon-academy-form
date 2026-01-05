@@ -14,20 +14,25 @@ function App() {
     const phone = form.phone.value.trim();
     const age = form.age.value.trim();
     const level = form.level.value.trim();
+    const course = form.course.value.trim();
+    const source = form.source.value.trim();
 
-    if (!name || !phone || !age || !level) {
+
+    if (!name || !phone || !age || !level || !course || !source) {
       alert("Barcha maydonlarni to‘ldiring!");
       setLoading(false);
       return;
     }
 
-    const message =
-      `🆕 Yangi lead!
+
+    const message = `🆕 Yangi lead!
 
 👤 Ism: ${name}
 📞 Telefon: ${phone}
 🎂 Yosh: ${age}
-📊 Daraja: ${level}`;
+📊 Daraja: ${level}
+📚 Kurs: ${course}
+📢 Qayerdan eshitdi: ${source}`;
 
     try {
       const res = await fetch(
@@ -102,8 +107,39 @@ function App() {
         </div>
 
         <div className="field">
-          <label>Darajangiz qanaqa *</label>
-          <input name="level" required />
+          <label>Darajangiz qanaqa? *</label>
+          <select name="level" required>
+            <option value="">Tanlang</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Elementary">Elementary</option>
+            <option value="Pre-Intermediate">Pre-Intermediate</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Upper-Intermediate">Upper-Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div className="field">
+          <label>Qaysi kursda o‘qimoqchisiz? *</label>
+          <select name="course" required>
+            <option value="">Tanlang</option>
+            <option value="Ingliz tili">Ingliz tili</option>
+            <option value="Rus tili">Rus tili</option>
+            <option value="IT">IT</option>
+            <option value="Matematika">Matematika</option>
+            <option value="Yapon tili">Yapon tili</option>
+            <option value="AI">AI</option>
+          </select>
+        </div>
+
+
+        <div className="field">
+          <label>Bizni qayerdan eshitdingiz? *</label>
+          <input
+            name="source"
+            required
+            placeholder="Instagram, Telegram, do‘stlar, reklama..."
+          />
         </div>
 
         <div className="form-actions">
